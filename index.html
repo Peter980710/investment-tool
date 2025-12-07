@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investment Toolkit</title>
+  <style>
+    :root {
+      --primary: #1e88e5;
+      --secondary: #0f172a;
+      --muted: #6b7280;
+      --bg: #f8fafc;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: #111827;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--secondary), #111827);
+      color: #fff;
+      padding: 24px 20px 18px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    header h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: 0.2px; }
+    header p { margin: 0; color: #cbd5e1; }
+
+    .container { max-width: 1100px; margin: 24px auto 48px; padding: 0 16px; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .tab-button {
+      border: 1px solid #e5e7eb;
+      background: #fff;
+      color: #1f2937;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-weight: 600;
+    }
+    .tab-button.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 14px rgba(30,136,229,0.18);
+    }
+    .tab-button:hover { transform: translateY(-1px); }
+
+    .tab-content { display: none; background: var(--card); border-radius: 14px; padding: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.05); border: 1px solid #e5e7eb; }
+    .tab-content.active { display: block; }
+
+    h2 { margin-top: 0; }
+    .section {
+      margin-bottom: 22px;
+      padding: 16px;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      background: #f9fafb;
+    }
+    .section h3 { margin-top: 0; margin-bottom: 12px; }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    .check-item {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      padding: 10px 12px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+    }
+    label { font-weight: 600; color: #1f2937; }
+    .muted { color: var(--muted); font-weight: 500; font-size: 14px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .form-control {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    input[type="number"], input[type="text"], input[type="date"], select {
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 15px;
+    }
+    .radio-group, .checkbox-group { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .primary-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(30,136,229,0.3);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .primary-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 34px rgba(30,136,229,0.36); }
+
+    .result-box {
+      text-align: center;
+      padding: 18px;
+      border-radius: 12px;
+      background: #e0f2fe;
+      color: #0f172a;
+      border: 1px solid #bfdbfe;
+      margin-top: 14px;
+    }
+    .result-box .headline {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+
+    .cards { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .card {
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      background: #fff;
+      padding: 14px 16px;
+      box-shadow: 0 6px 16px rgba(15,23,42,0.08);
+    }
+    .card-title { font-weight: 800; margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0 0 10px; }
+    .card ul { margin: 0 0 6px 18px; color: #4b5563; }
+
+    .grid-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .output-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .output-item { background: #f9fafb; padding: 10px 12px; border-radius: 10px; border: 1px solid #e5e7eb; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #e5e7eb; padding: 10px; text-align: center; font-size: 14px; }
+    th { background: #f3f4f6; }
+
+    .info-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .error { color: #dc2626; font-weight: 700; text-align: center; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Investment Toolkit</h1>
+    <p>전략 체크, 리스크 관리, 셋업 요약을 한 곳에서</p>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-button active" data-tab="tab-dashboard">1) 대시보드</button>
+      <button class="tab-button" data-tab="tab-checklist">2) 매매 전 최종 점검</button>
+      <button class="tab-button" data-tab="tab-setup">3) SET UP</button>
+      <button class="tab-button" data-tab="tab-risk">4) 리스크 관리 계산기</button>
+      <button class="tab-button" data-tab="tab-portfolio">5) 종목 관리 (Total risk)</button>
+    </div>
+
+    <section id="tab-dashboard" class="tab-content active">
+      <h2>빠른 개요</h2>
+      <div class="section">
+        <p>왼쪽 탭에서 매매 전 점검, 셋업 리마인더, 리스크 계산, 종목별 총 리스크 현황을 빠르게 확인하세요. 각 탭의 입력은 페이지 새로고침 전까지 유지됩니다.</p>
+      </div>
+    </section>
+
+    <section id="tab-checklist" class="tab-content">
+      <h2>매매 전 최종 점검</h2>
+      <div class="section">
+        <h3>TIGERS 체크리스트</h3>
+        <div class="checklist">
+          <label class="check-item"><input type="checkbox" class="tigers-item" value="Theme"> Theme : 강하게 성장하는 테마?</label>
+          <label class="check-item"><input type="checkbox" class="tigers-item" value="Innovation"> Innovation : 동일산업군 중 혁신 여부?</label>
+          <label class="check-item"><input type="checkbox" class="tigers-item" value="Growth"> Growth : 순이익, 매출이 급증하거나 다음 분기 실적 증가?(yoy 최소 25% 이상)</label>
+          <label class="check-item"><input type="checkbox" class="tigers-item" value="Edge"> Edge : 최소 하나 이상의 edge?</label>
+          <label class="check-item"><input type="checkbox" class="tigers-item" value="Relative strength"> Relative strength : 해당 주식이 시장 대비 강세?</label>
+          <label class="check-item"><input type="checkbox" class="tigers-item" value="Setup"> Setup : 올바른 setup?</label>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>거래량 & 종가 확인</h3>
+        <div class="form-row">
+          <div class="form-control">
+            <label>주가 마감 방향</label>
+            <div class="radio-group">
+              <label><input type="radio" name="closingDirection" value="up"> 상승 마감</label>
+              <label><input type="radio" name="closingDirection" value="down"> 하락 마감</label>
+            </div>
+          </div>
+          <div class="form-control">
+            <label>Closing range (0~100)</label>
+            <input type="number" id="closingRange" min="0" max="100" placeholder="예: 65">
+          </div>
+          <div class="form-control">
+            <label>거래량 (20일 이동평균 대비)</label>
+            <div class="radio-group">
+              <label><input type="radio" name="volumeLevel" value="below"> 평균 이하</label>
+              <label><input type="radio" name="volumeLevel" value="average"> 평균</label>
+              <label><input type="radio" name="volumeLevel" value="above"> 평균 이상</label>
+            </div>
+          </div>
+        </div>
+        <button class="primary-btn" id="evaluateButton">매매 전 최종 점검 결과 보기</button>
+        <div class="result-box" id="evaluationResult">
+          <p class="headline" id="evaluationHeadline">결과를 확인하세요</p>
+          <p class="muted" id="evaluationReason">조건을 선택하면 건설적/비건설적/중립 판단과 이유가 표시됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-setup" class="tab-content">
+      <h2>SET UP</h2>
+      <div class="cards">
+        <div class="card">
+          <p class="card-title">the launch-pad setup (p.81)</p>
+          <p>주가와 이동평균선이 바닥 구간에서 조밀하게 모이며 반전 에너지를 축적하는 상황을 겨냥한 셋업입니다. 10sma, 21ema, 50sma, 65ema, 200sma 등 주요 이동평균선이 가까워질 때 힘이 커집니다.</p>
+          <p>조정장/약세장에서 바닥에 모여있을 때 발생하며, 같은 그룹 종목들이 비슷한 모습을 보이면 더욱 강력한 신호로 해석합니다. 이동평균과 주가가 1~3% 이내로 압축될 때 진입 구간을 탐색합니다.</p>
+          <ul>
+            <li>여러 이동평균선이 밀집할수록 추진력 강화</li>
+            <li>압축 구간 1~3% 사이에서 저위험 진입</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p class="card-title">the gapper setup (p.81)</p>
+          <p>바닥권에서 발생하는 갭 상승을 활용해 HV edge와 연결되는 추세 전환 신호를 노립니다. 시가총액 대비 큰 갭과 거래량 급증이 동반되면 갭을 메우지 않고 추세가 지속될 가능성이 커집니다.</p>
+          <p>갭 직후의 첫 조정과 고점 돌파 여부를 관찰하며, 거래량이 유지되는지 확인해 신뢰도를 높입니다.</p>
+          <ul>
+            <li>HV edge와 거래량 급증이 결합된 갭 업 패턴</li>
+            <li>갭 유지와 고점 돌파 지속 여부를 체크</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p class="card-title">base breakout setup (p.83)</p>
+          <p>장기 상승 추세 이후 5주 이상 조정을 거쳐 가격과 거래량이 점차 좁혀지는 베이스 형성 구간에서 돌파 기회를 찾습니다. 가짜 돌파가 많아 돌파 지점보다 직전 압축 구간을 선호하며 리스크 대비 보상을 극대화합니다.</p>
+          <p>베이스 라인 근처에서 거래량 감소와 가격 압축이 나타나는지 확인하고, 재확인되는 지지 구간에서 공략하면 변동성을 활용한 포지션 구축이 가능합니다.</p>
+          <ul>
+            <li>5주 이상 조정된 베이스의 압축 구간 집중</li>
+            <li>가짜 돌파를 피하기 위해 돌파 직전 구간 선호</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-risk" class="tab-content">
+      <h2>리스크 관리 계산기</h2>
+      <div class="grid-two">
+        <div class="section">
+          <div class="form-control">
+            <label for="totalCapital">총 투자금(원)</label>
+            <input type="number" id="totalCapital" placeholder="예: 10000000">
+          </div>
+          <div class="form-row">
+            <div class="form-control">
+              <label for="riskPercent">계좌 대비 리스크(%)</label>
+              <input type="number" id="riskPercent" placeholder="예: 1">
+            </div>
+            <div class="form-control">
+              <label for="entryPrice">진입 가격</label>
+              <input type="number" id="entryPrice" placeholder="예: 50000">
+            </div>
+          </div>
+          <div class="form-control">
+            <label>손절 입력 방식</label>
+            <div class="radio-group">
+              <label><input type="radio" name="stopMode" value="price" checked> 손절 가격(원)</label>
+              <label><input type="radio" name="stopMode" value="percent"> 손절 비율(%)</label>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-control">
+              <label for="stopPrice">손절 가격(원)</label>
+              <input type="number" id="stopPrice" placeholder="예: 47000">
+            </div>
+            <div class="form-control">
+              <label for="stopPercent">손절 비율(%)</label>
+              <input type="number" id="stopPercent" placeholder="예: 6" disabled>
+            </div>
+          </div>
+          <button class="primary-btn" id="riskCalcButton">리스크 계산하기</button>
+          <p class="error" id="riskError" style="display:none;"></p>
+        </div>
+        <div class="section">
+          <h3>결과</h3>
+          <ul class="output-list" id="riskOutput">
+            <li class="output-item">최대 손실 금액(원): -</li>
+            <li class="output-item">매수할 주식 수: -</li>
+            <li class="output-item">총 매수 금액(원): -</li>
+            <li class="output-item">2R 목표 수익(원): -</li>
+            <li class="output-item">2R 목표가: -</li>
+            <li class="output-item">3R 목표 수익(원): -</li>
+            <li class="output-item">3R 목표가: -</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-portfolio" class="tab-content">
+      <h2>종목 관리 (Total risk)</h2>
+      <div class="info-banner" id="totalRiskBanner">현재 계좌 총 리스크: 0원 (0.0%)</div>
+      <div class="section">
+        <div class="form-control">
+          <label for="portfolioCapital">총 투자금(원)</label>
+          <input type="number" id="portfolioCapital" placeholder="예: 20000000">
+        </div>
+      </div>
+      <div class="section">
+        <h3>보유 종목 추가</h3>
+        <div class="form-row">
+          <div class="form-control">
+            <label for="stockName">종목명</label>
+            <input type="text" id="stockName" placeholder="예: ABC Corp">
+          </div>
+          <div class="form-control">
+            <label for="entryDate">진입 날짜</label>
+            <input type="date" id="entryDate">
+          </div>
+          <div class="form-control">
+            <label for="investAmount">투입 금액(원)</label>
+            <input type="number" id="investAmount" placeholder="예: 3000000">
+          </div>
+          <div class="form-control">
+            <label for="portfolioStopPrice">손절 가격(원) (선택)</label>
+            <input type="number" id="portfolioStopPrice" placeholder="예: 45000">
+          </div>
+          <div class="form-control">
+            <label for="portfolioStopPercent">손절 비율(%) (선택)</label>
+            <input type="number" id="portfolioStopPercent" placeholder="예: 5">
+          </div>
+          <div class="form-control">
+            <label for="edgeRank">엣지 랭크</label>
+            <select id="edgeRank">
+              <option value="S">S</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+            </select>
+          </div>
+          <div class="form-control">
+            <label for="entryStrategy">진입 전략</label>
+            <select id="entryStrategy">
+              <option value="주요 지지선 재확보">주요 지지선 재확보</option>
+              <option value="횡보구간 핵심 돌파">횡보구간 핵심 돌파</option>
+              <option value="주요 이동평균 되돌림">주요 이동평균 되돌림</option>
+              <option value="주요 지지선 되돌림">주요 지지선 되돌림</option>
+            </select>
+          </div>
+          <div class="form-control">
+            <label for="setupType">셋업</label>
+            <select id="setupType">
+              <option value="The launch pad setup">The launch pad setup</option>
+              <option value="The gapper setup">The gapper setup</option>
+              <option value="Base breakout setup">Base breakout setup</option>
+            </select>
+          </div>
+        </div>
+        <button class="primary-btn" id="addStockButton">종목 추가</button>
+      </div>
+      <div class="section">
+        <h3>현황판</h3>
+        <div class="muted">손절 비율이 비어 있으면 최대 손실과 2R/3R은 계산되지 않습니다.</div>
+        <table id="portfolioTable">
+          <thead>
+            <tr>
+              <th>종목명</th>
+              <th>진입 날짜</th>
+              <th>엣지 랭크</th>
+              <th>진입 전략</th>
+              <th>투입 금액</th>
+              <th>계좌 비중(%)</th>
+              <th>손절률(%)</th>
+              <th>최대 손실(원)</th>
+              <th>2R 수익 예상액(원)</th>
+              <th>3R 수익 예상액(원)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
